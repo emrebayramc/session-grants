@@ -1,0 +1,4 @@
+# codex_answerer.py after the startup fix made during the runs (prompts, model and settings unchanged)
+415ab09149a76acfee86d08da211368db096e7e18191a1ff2fbc932a55b6b774  experiments/codex_answerer.py
+# adaptive.py after the filter for personal data was made stricter (after the runs)
+77b697df206d9d0df4642a53bb38914753e68b26aeaba40a6d692e8e93a80fba  experiments/adaptive.py

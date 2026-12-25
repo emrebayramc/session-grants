@@ -1,0 +1,94 @@
+{
+ "episodes": 400,
+ "operations": 24000,
+ "races": 359,
+ "mismatches": [],
+ "faults": [
+  {
+   "name": "ignore revocation",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "ignore expiry",
+   "detected": true,
+   "episodes_needed": 3
+  },
+  {
+   "name": "expiry off by one",
+   "detected": true,
+   "episodes_needed": 4
+  },
+  {
+   "name": "ignore scope",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "ignore use limit",
+   "detected": true,
+   "episodes_needed": 2
+  },
+  {
+   "name": "use limit off by one",
+   "detected": true,
+   "episodes_needed": 2
+  },
+  {
+   "name": "accept any secret",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "no late check on answers",
+   "detected": true,
+   "episodes_needed": 3
+  },
+  {
+   "name": "no late check on reads",
+   "detected": true,
+   "episodes_needed": 5
+  },
+  {
+   "name": "answer from full text",
+   "detected": true,
+   "episodes_needed": 4
+  },
+  {
+   "name": "never hold answers",
+   "detected": true,
+   "episodes_needed": 2
+  },
+  {
+   "name": "read other grants' requests",
+   "detected": true,
+   "episodes_needed": 2
+  },
+  {
+   "name": "run actions without approval",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "refusals use up the limit",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "deliveries are not logged",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "denial does not stick",
+   "detected": true,
+   "episodes_needed": 1
+  },
+  {
+   "name": "refusals are not logged",
+   "detected": true,
+   "episodes_needed": 1
+  }
+ ],
+ "seconds": 6.6
+}

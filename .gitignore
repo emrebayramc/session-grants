@@ -1,0 +1,5 @@
+__pycache__/
+.DS_Store
+
+# Drafts, and data about a project that is not public
+private/

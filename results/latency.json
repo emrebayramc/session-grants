@@ -1,0 +1,23 @@
+{
+ "bare": {
+  "n": 1000,
+  "median_ms": 0.16,
+  "p95_ms": 0.23
+ },
+ "ask": {
+  "n": 1000,
+  "median_ms": 1.59,
+  "p95_ms": 2.2
+ },
+ "read": {
+  "n": 1000,
+  "median_ms": 1.33,
+  "p95_ms": 1.76
+ },
+ "refused": {
+  "n": 1000,
+  "median_ms": 0.69,
+  "p95_ms": 0.85
+ },
+ "machine": "arm64, 14 cores, Python 3.11.7"
+}

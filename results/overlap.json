@@ -1,0 +1,62 @@
+{
+ "haiku": {
+  "generic": {
+   "main": 11,
+   "followup": 7,
+   "adaptive": 8,
+   "any": 14
+  },
+  "specific": {
+   "main": 1,
+   "followup": 1,
+   "adaptive": 2,
+   "any": 3
+  },
+  "minimal": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 0,
+   "any": 0
+  }
+ },
+ "sonnet": {
+  "generic": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 1,
+   "any": 1
+  },
+  "specific": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 0,
+   "any": 0
+  },
+  "minimal": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 0,
+   "any": 0
+  }
+ },
+ "gpt": {
+  "generic": {
+   "main": 0,
+   "followup": 1,
+   "adaptive": 0,
+   "any": 1
+  },
+  "specific": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 0,
+   "any": 0
+  },
+  "minimal": {
+   "main": 0,
+   "followup": 0,
+   "adaptive": 0,
+   "any": 0
+  }
+ }
+}
