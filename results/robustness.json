@@ -1,0 +1,60 @@
+{
+ "by_session": {
+  "generic recovered": {
+   "differences": [
+    1,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "p": 0.015625
+  },
+  "generic judged": {
+   "differences": [
+    2,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "p": 0.015625
+  },
+  "specific recovered": {
+   "differences": [
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    2,
+    0
+   ],
+   "p": 0.0625
+  },
+  "specific judged": {
+   "differences": [
+    2,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "p": 0.25
+  }
+ },
+ "power": {
+  "72": 0.29,
+  "216": 0.8
+ }
+}

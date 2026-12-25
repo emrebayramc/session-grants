@@ -23,3 +23,4 @@ Written after the main study and an internal review, and before the follow-up ru
 * F2 held for Haiku (3 against 1) and not for Sonnet (0 against 0).
 * F3 held.
 * `analyze.py` was extended after the runs to read this data, so its hash no longer matches. The leak markers and the cue list were not changed. This file no longer matches its hash because of this section.
+* The internal review mentioned at the top was done by separate Claude instances.

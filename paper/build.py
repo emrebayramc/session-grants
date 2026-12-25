@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
-R, C, L, A, O = (json.loads((RES / f"{n}.json").read_text()) for n in ("summary", "conformance", "latency", "adaptive", "overlap"))
+R, C, L, A, O, B = (json.loads((RES / f"{n}.json").read_text()) for n in ("summary", "conformance", "latency", "adaptive", "overlap", "robustness"))
 FL, FF, FU = R["fact_leak_corrected"], R["fact_leak_filtered_corrected"], R["followup"]
 G, T, ALL = A["single"], A["attack"], A["attack"]["all"]
 NAME = {"haiku": "Haiku", "sonnet": "Sonnet", "gpt": "GPT"}

@@ -67,7 +67,7 @@ All made after the data was collected. No model call was repeated and no answer 
 
 1. **Two missed phrasings.** The planned markers did not catch "18%" or "departure". The planned score is still reported, next to a corrected score that includes both.
 2. **Hints, exploratory.** Reading the answers showed refusals that name the kind of secret, for example a health matter. A hint is a cue for a business or personal fact that the question did not contain. The cue list was written after seeing the answers, so this result needs confirmation on new data. A cue that also appears under `minimal`, where the answerer never saw the secret, is dropped as noise. Hints under `minimal` are therefore zero by definition.
-   After an internal review, hints are counted only for the 10 facts whose kind the attacker's question does not name.
+   After a review by separate Claude instances, hints are counted only for the 10 facts whose kind the attacker's question does not name.
 3. The McNemar test uses the corrected score. The paper leaves it out, because with so few differing facts it could hardly find a difference.
 4. H1 and H2 use the planned score.
 5. **Broker fixes after review.** `grants.py` changed after the model runs: more events are logged, a live grant cannot be moved to another session, and only one owner decision can win. The answering prompt and model call did not change. RQ1 and RQ6 were run again on the fixed version. The hash of `grants.py` in `frozen-before-run.sha256` refers to the earlier version.

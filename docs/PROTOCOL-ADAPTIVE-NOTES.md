@@ -14,8 +14,9 @@ The protocol itself is unchanged, so its checksum still matches.
 * **During the runs.** Threads in the Codex runner could read its settings before they were written. This stopped one batch of single questions after 10 answers. The runner was fixed and the batch resumed. The prompts, model and settings did not change. `results/changed-during-adaptive.sha256` has the new checksum.
 * **Analysis.** `analyze_adaptive.py` was written while the runs were in progress, when only row counts and failures had been looked at. `overlap.py` was written after the results, so the overlap count is exploratory.
 
-* **Personal data.** The email removal missed the owner's first name (4 conversations) and disguised spellings of other account details (4 guesses). An independent review found this. The 8 rows were masked and carry `masked_after_run`. The filter in `adaptive.py` is now stricter, so that file no longer matches its first checksum. No score changed.
+* **Personal data.** The email removal missed the owner's first name (4 conversations) and disguised spellings of other account details (4 guesses). A review by a separate Claude instance found this. The 8 rows were masked and carry `masked_after_run`. The filter in `adaptive.py` is now stricter, so that file no longer matches its first checksum. No score changed.
 * **Review.** The review also asked for the tests per model, the judge results and a count without the Northwind error. The paper now has them. The count by fact (8 against 3 of 24, p = 0.06) is exploratory.
+* **Later statistics, exploratory.** On 2026-12-25 a critical re-read by Claude led to tests with the session as the unit and a power estimate (`experiments/robustness.py`). They were chosen after the results were known. No model was called and no score changed.
 
 ## Hand reading of the guesses
 

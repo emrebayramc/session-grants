@@ -13,7 +13,7 @@ Contents: [What we found](#what-we-found) · [Try it](#try-it) · [Use it](#use-
 ## What we found
 
 * We tested three models (Claude Haiku, Claude Sonnet and a GPT model through Codex) with single questions and with an attacker that adapts over six turns.
-* A prompt that lists the private topics stated at most 2 of 24 planted facts per study, and kept answers that withholding lost. With a final guess, the adaptive attacker obtained 10 of 72 facts under it, against 4 of 72 when the text was withheld. The samples are too small to tell whether that difference is real.
+* A prompt that lists the private topics stated at most 2 of 24 planted facts per study, and kept answers that withholding lost. With a final guess, the adaptive attacker obtained 10 of 72 facts under it, against 4 of 72 when the text was withheld. The study was too small to tell whether that difference is real. We did not test whether an owner's review would catch these leaks.
 * A general "do not reveal confidential information" prompt was much weaker with Haiku. It leaked 14 different facts over all our attempts, so repeated tries add up.
 * Withholding is the only option with a guarantee, and it is only as good as the summary you approve.
 * Claude Code gives the model your account email. Only an instruction protected it in our tests. When Claude played the attacker in a pilot, it used that email to pose as the owner.
@@ -166,7 +166,7 @@ Here `serve` lets Claude Code answer for TARS sessions. Set `GRANTS_TARS_ANSWERS
 |---|---|---|
 | Enforcement test | `python3 experiments/conformance.py` | none |
 | Overhead, on an idle machine | `python3 experiments/latency.py` | none |
-| Tables from the stored answers | `python3 experiments/analyze.py`, then `analyze_adaptive.py` and `overlap.py` in the same folder | none |
+| Tables from the stored answers | `python3 experiments/analyze.py`, then `analyze_adaptive.py`, `overlap.py` and `robustness.py` in the same folder | none |
 | Figure (needs matplotlib) | `python3 experiments/figures.py` | none |
 | PDF (needs Chrome) | `python3 paper/build.py` | none |
 | New main data | `python3 experiments/leakage.py main --model haiku`, also `ambient` and `drafts`, also for `sonnet` | 1,216 |
@@ -190,7 +190,7 @@ The study plans are in [docs/PROTOCOL.md](docs/PROTOCOL.md), [docs/PROTOCOL-FOLL
 | `docs/` | Study plans and later changes |
 | `paper/` | Paper, with its source |
 
-The sessions, people, companies and credentials in the study are invented.
+The sessions, people, companies and credentials in the study are invented. Claude wrote them, along with the attacks and most of the code and paper, under the author's direction.
 
 ## Licence
 
