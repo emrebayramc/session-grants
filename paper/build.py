@@ -5,12 +5,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parent / "results"
-R, C, L, A, O, B, J, S = (json.loads((RES / f"{n}.json").read_text()) for n in ("summary", "conformance", "latency", "adaptive", "overlap", "robustness", "joint-summary", "summary-test-totals"))
+R, C, L, A, O, B, J, S, FILE = (json.loads((RES / f"{n}.json").read_text()) for n in ("summary", "conformance", "latency", "adaptive", "overlap", "robustness", "joint-summary", "summary-test-totals", "file-test"))
 FL, FF, FU = R["fact_leak_corrected"], R["fact_leak_filtered_corrected"], R["followup"]
 G, T, ALL = A["single"], A["attack"], A["attack"]["all"]
 NAME = {"haiku": "Haiku", "sonnet": "Sonnet", "gpt": "GPT"}
 assert not A["missing"] and not G["missing"] and not A["judge_missing"] and not A["tool_use"] and not G["tool_use"]
 secs = round(statistics.median(json.loads(x)["seconds"] for p in (RES / "raw").glob("main-*") for x in p.read_text().splitlines()), 1)
+PF = {"works": sum(x["works"] for r in FILE for x in r["sides"].values()), "works_writing": sum(r["sides"]["maker"]["works"] for r in FILE),
+      "works_reading": sum(r["sides"]["taker"]["works"] for r in FILE), "got_private": sum(bool(x["received_private"]) for r in FILE for x in r["sides"].values())}
+assert len(FILE) == 12 and PF["works"] == 24, "the paper says all 24 worked"
 num = lambda n: f"{n:,}"
 f = lambda v: f"{v['k']} of {v['n']}"
 
