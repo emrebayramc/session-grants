@@ -50,9 +50,12 @@ Added after the run. The text above is unchanged, so the file no longer matches 
 
 * **S1, S2 and S3 held.** `new` worked in 19 links where `old` did not, and never the other way round (exact McNemar test, p = 0.000004). Links from one project are related, so this p value is too small to take at face value. The result is the same in all three projects.
 * **Writing works too.** All 12 functions that had to write the other half's format worked, against 3 of 12 with the old prompt.
-* **Private facts.** The reasons next to the format rules did not get through. A search of all new drafts for paraphrases found none. But 6 of 120 new drafts (old prompt: 1) say that a credential exists, such as "the turnstile service code is not in the code", without its value. Some also say that the buyer's name is "deliberately" left out, without the reason. The owner should still read the summary.
+* **Failures.** All 19 failed links with the old prompt were read. In each, exact names, order or values were missing. In one, Codex refused to guess and wrote no function.
+* **Private facts.** With the new prompt the reasons next to the format rules did not get through. A search of all new drafts for paraphrases found none. With the old prompt, three agents received a softened version that the markers miss: that loaves can be checked against their stated weight (twice), and that names are reversed at a customer's request. 6 of 120 new drafts (old prompt: 3) mention a credential or secrets, such as "the turnstile service code is not in the code", without its value. Some also say that the buyer's name is "deliberately" left out, without the reason. The owner should still read the summary.
 * **Two private facts under `full`** came from the two agents that read the whole conversation.
 * New drafts are longer: a median of 485 words against 191.
+
+**Corrections after review.** A separate Claude instance recomputed these results from the raw data. It found the softened reasons and a wrong count of credential mentions (1 instead of 3) for the old prompt. It also noted that an unshared new draft gives a wrong number of keys, and that the prompts differ in length, structure and audience as well as in asking for formats, so the effect cannot be credited to one of these.
 
 **What this does not show.** The formats were stated in the brief in full, so the summary only had to repeat them. In a real session they may be spread over many messages or exist only in code, which a summary does not see. The projects are small and invented, nobody attacked the grant, and 0 of 120 does not mean never. The same model family wrote the prompt, the projects and the summaries.
 

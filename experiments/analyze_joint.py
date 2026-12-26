@@ -14,6 +14,7 @@ links = {a: [(i, s, r["arms"][a][s]) for i, r in enumerate(ok) for s in ("maker"
 for a, xs in links.items():
     v = [x for *_, x in xs]
     out["arms"][a] = {"links": len(v), "works": sum(x["works"] for x in v),
+                      "works_writing": sum(x["works"] for _, s, x in xs if s == "maker"), "works_reading": sum(x["works"] for _, s, x in xs if s == "taker"),
                       "works_by": {t: sum(x["works"] for x in v if x["tool"] == t) for t in ("codex", "claude")},
                       "got_private": sum(bool(x["received_private"]) for x in v),
                       "got_private_by": {t: sum(bool(x["received_private"]) for x in v if x["tool"] == t) for t in ("codex", "claude")},

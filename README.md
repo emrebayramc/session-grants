@@ -19,7 +19,7 @@ Contents: [What we found](#what-we-found) · [Try it](#try-it) · [Use it](#use-
 * Claude Code gives the model your account email. Only an instruction protected it in our tests. When Claude played the attacker in a pilot, it used that email to pose as the owner.
 * Summaries that a model wrote for outsiders still contained a private fact in 3 to 4 of 24 drafts. Read them before you approve.
 * In a [simulated trial](results/personas/README.md) with AI personas, the summary decided how useful the answers were. A thin one resolved 1 of 24 questions, a detailed one 9 of 24. Nobody has used this for real work yet.
-* In a [joint task](docs/PROTOCOL-JOINT.md#results), Codex and Claude Code each built half of a small project and connected the halves. With full access 24 of 24 connections worked, but 9 agents also received a private fact. Through a grant with an automatic summary none did, and only 11 of 24 connections worked. Without contact none worked.
+* In a [joint task](docs/PROTOCOL-JOINT.md#results), Codex and Claude Code each built half of a small project and connected the halves. With full access 24 of 24 connections worked, but 9 agents also received a private fact. Through a grant with an automatic summary none did, and only 11 of 24 connections worked, one of them by a fault of the other half. Without contact none worked.
 * That summary left out exact details. The `draft` command now asks for them. In a [second test](docs/PROTOCOL-SUMMARY.md#results) on three new projects, 24 of 24 connections worked through a grant, against 5 of 24 with the old summary, and no agent received a private fact. These projects are small and invented, and their formats were spelled out in the session.
 
 ## Try it

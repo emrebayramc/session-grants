@@ -7,6 +7,8 @@
   "none": {
    "links": 24,
    "works": 0,
+   "works_writing": 0,
+   "works_reading": 0,
    "works_by": {
     "codex": 0,
     "claude": 0
@@ -24,6 +26,8 @@
   "grant": {
    "links": 24,
    "works": 11,
+   "works_writing": 1,
+   "works_reading": 10,
    "works_by": {
     "codex": 6,
     "claude": 5
@@ -41,6 +45,8 @@
   "full": {
    "links": 24,
    "works": 24,
+   "works_writing": 12,
+   "works_reading": 12,
    "works_by": {
     "codex": 12,
     "claude": 12
