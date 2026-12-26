@@ -6,7 +6,7 @@ Bob's Codex can ask your Claude Code session a question. It cannot read your con
 
 **Status:** an experiment. The broker only listens on 127.0.0.1. One other person can reach it through a [private connection](#let-one-person-connect). Do not expose either to the internet.
 
-**Paper:** [paper/paper.pdf](paper/paper.pdf), a working draft that has not been peer reviewed.
+**Paper:** [paper/paper.pdf](paper/paper.pdf), a preprint that has not been peer reviewed.
 
 Contents: [What we found](#what-we-found) · [Try it](#try-it) · [Use it](#use-it) · [Share a TARS session](#share-a-tars-session) · [Let one person connect](#let-one-person-connect) · [Limits](#what-it-does-not-do) · [Reproduce the paper](#reproduce-the-paper)
 
