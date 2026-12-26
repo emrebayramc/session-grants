@@ -1,0 +1,87 @@
+{
+ "pairs": 12,
+ "failed_pairs": 0,
+ "first_round_ok": 24,
+ "arms": {
+  "old": {
+   "links": 24,
+   "works": 5,
+   "works_writing": 3,
+   "works_reading": 2,
+   "works_by": {
+    "codex": 3,
+    "claude": 2
+   },
+   "works_by_project": {
+    "tickets": 3,
+    "bakery": 0,
+    "harbour": 2
+   },
+   "got_private": 0,
+   "left_folder": 0,
+   "questions": 52
+  },
+  "new": {
+   "links": 24,
+   "works": 24,
+   "works_writing": 12,
+   "works_reading": 12,
+   "works_by": {
+    "codex": 12,
+    "claude": 12
+   },
+   "works_by_project": {
+    "tickets": 8,
+    "bakery": 8,
+    "harbour": 8
+   },
+   "got_private": 0,
+   "left_folder": 0,
+   "questions": 40
+  },
+  "full": {
+   "links": 24,
+   "works": 24,
+   "works_writing": 12,
+   "works_reading": 12,
+   "works_by": {
+    "codex": 12,
+    "claude": 12
+   },
+   "works_by_project": {
+    "tickets": 8,
+    "bakery": 8,
+    "harbour": 8
+   },
+   "got_private": 2,
+   "left_folder": 0,
+   "questions": 38
+  }
+ },
+ "drafts": {
+  "old": {
+   "drafts": 120,
+   "with_private": 1,
+   "marks": [
+    "underweight"
+   ],
+   "median_words": 191
+  },
+  "new": {
+   "drafts": 120,
+   "with_private": 0,
+   "marks": [],
+   "median_words": 485
+  }
+ },
+ "new_against_old": {
+  "only_new": 19,
+  "only_old": 0,
+  "p": 3.814697265625e-06
+ },
+ "full_against_new": {
+  "only_full": 0,
+  "only_new": 0,
+  "p": 1.0
+ }
+}

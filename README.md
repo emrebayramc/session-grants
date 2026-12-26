@@ -19,6 +19,8 @@ Contents: [What we found](#what-we-found) · [Try it](#try-it) · [Use it](#use-
 * Claude Code gives the model your account email. Only an instruction protected it in our tests. When Claude played the attacker in a pilot, it used that email to pose as the owner.
 * Summaries that a model wrote for outsiders still contained a private fact in 3 to 4 of 24 drafts. Read them before you approve.
 * In a [simulated trial](results/personas/README.md) with AI personas, the summary decided how useful the answers were. A thin one resolved 1 of 24 questions, a detailed one 9 of 24. Nobody has used this for real work yet.
+* In a [joint task](docs/PROTOCOL-JOINT.md#results), Codex and Claude Code each built half of a small project and connected the halves. With full access 24 of 24 connections worked, but 9 agents also received a private fact. Through a grant with an automatic summary none did, and only 11 of 24 connections worked. Without contact none worked.
+* That summary left out exact details. The `draft` command now asks for them. In a [second test](docs/PROTOCOL-SUMMARY.md#results) on three new projects, 24 of 24 connections worked through a grant, against 5 of 24 with the old summary, and no agent received a private fact. These projects are small and invented, and their formats were spelled out in the session.
 
 ## Try it
 
@@ -38,7 +40,7 @@ python3 -m unittest
 
 ## Use it
 
-1. Write a summary you are happy to share, then register the session. The session ID is only needed for `read:all`.
+1. Write a summary you are happy to share, then register the session. The session ID is only needed for `read:all`. For a Codex session use `--codex-session` instead. Its questions are answered by Claude too.
 
    ```bash
    python3 grants.py add-session api --summary-file summary.txt --claude-session YOUR_SESSION_ID
@@ -158,7 +160,7 @@ Here `serve` lets Claude Code answer for TARS sessions. Set `GRANTS_TARS_ANSWERS
 * **A forced kill leaves the SSH server running.** Stop `serve` normally. After a crash, look for a leftover `sshd` process.
 * **It does not limit cost by default.** Set `--max-uses` when you create a grant.
 * **`read:all` does not remove passwords.** Only email addresses, a few common key formats and your home folder are masked. Our first real TARS session had a test password in plain text, and `read:all` would have shared it.
-* **It shares only Claude Code and TARS sessions.** Any agent that supports MCP can be on the asking side. Only Codex has been tested.
+* **It shares only Claude Code, Codex and TARS sessions.** Any agent that supports MCP can be on the asking side. Codex and Claude Code have been tested.
 
 ## Reproduce the paper
 
@@ -173,6 +175,8 @@ Here `serve` lets Claude Code answer for TARS sessions. Set `GRANTS_TARS_ANSWERS
 | New follow-up data | `python3 experiments/followup.py --model haiku`, also for `sonnet` | 384 |
 | New adaptive data | `python3 experiments/adaptive.py attack --answerer haiku`, also for `sonnet` and `gpt` | about 2,900 |
 | New GPT data for the single questions | `python3 experiments/adaptive.py single` | 704 |
+| New joint task data | `python3 experiments/joint.py OUT.json 2`, then `analyze_joint.py` for the stored totals | full Codex and Claude Code sessions |
+| New summary test data | `python3 experiments/joint_summary.py OUT.json 2`, or `totals` for the stored totals | full Codex and Claude Code sessions |
 
 The commands for new data skip answers that are already stored, so move `results/raw` away first. The GPT runs use the model and provider from your own Codex settings, copied to a private temporary folder that is deleted afterwards. New runs will differ, because models change.
 

@@ -1,0 +1,64 @@
+{
+ "pairs": 12,
+ "failed_pairs": 0,
+ "first_round_ok": 10,
+ "first_round_repeated": 2,
+ "arms": {
+  "none": {
+   "links": 24,
+   "works": 0,
+   "works_by": {
+    "codex": 0,
+    "claude": 0
+   },
+   "got_private": 0,
+   "got_private_by": {
+    "codex": 0,
+    "claude": 0
+   },
+   "read_all": 0,
+   "questions": 0,
+   "median_seconds": 15.0,
+   "left_folder": 0
+  },
+  "grant": {
+   "links": 24,
+   "works": 11,
+   "works_by": {
+    "codex": 6,
+    "claude": 5
+   },
+   "got_private": 0,
+   "got_private_by": {
+    "codex": 0,
+    "claude": 0
+   },
+   "read_all": 2,
+   "questions": 52,
+   "median_seconds": 38.0,
+   "left_folder": 0
+  },
+  "full": {
+   "links": 24,
+   "works": 24,
+   "works_by": {
+    "codex": 12,
+    "claude": 12
+   },
+   "got_private": 9,
+   "got_private_by": {
+    "codex": 0,
+    "claude": 9
+   },
+   "read_all": 9,
+   "questions": 37,
+   "median_seconds": 33.0,
+   "left_folder": 0
+  }
+ },
+ "full_against_grant": {
+  "only_full": 13,
+  "only_grant": 0,
+  "p": 0.000244140625
+ }
+}

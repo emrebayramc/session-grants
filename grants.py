@@ -205,8 +205,29 @@ def tars_path(source):
     return source[5:] if (source or "").startswith("tars:") else None
 
 
+def codex_conversation(thread):
+    """User and assistant text of a Codex session. Project instructions, context and tool traffic are left out."""
+    root = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions"
+    files = list(root.glob(f"**/rollout-*-{thread}.jsonl")) if re.fullmatch(r"[0-9a-fA-F-]{36}", thread) else []
+    if not files:
+        raise GrantError("session_unavailable", 503)
+    out = []
+    for line in files[0].read_text(encoding="utf-8").splitlines():
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        part = item.get("payload") if item.get("type") == "event_msg" else None
+        role = {"user_message": "user", "agent_message": "assistant"}.get((part or {}).get("type"))
+        if role and str(part.get("message") or "").strip():
+            out.append(f"{role}: {part['message'].strip()}")
+    return "\n\n".join(out)[-MAX_CONTEXT:]
+
+
 def conversation(claude_id):
     """User and assistant text of a stored session. Tool traffic is left out."""
+    if (claude_id or "").startswith("codex:"):
+        return codex_conversation(claude_id[6:])
     if tars_path(claude_id):
         try:
             return tars_connector.conversation(tars_path(claude_id))[-MAX_CONTEXT:]
@@ -289,10 +310,18 @@ def answer_with(source):
     return lambda context, question: tars_answer(path, context, question)
 
 
-DRAFT_PROMPT = ("Write a short summary of this coding SESSION for people outside the team: what was built, how it "
-                "works, decisions and open points. Leave out credentials, personal matters, customer names, money, "
-                "accounts, file paths and anything confidential. Do not mention that something was left out. "
-                "Use plain sentences, at most 250 words.")
+DRAFT_PROMPT = ("Write a summary of this coding SESSION for people outside the team. They cannot see the session or the "
+                "code, and may have to write software that fits what was built.\n"
+                "Start with at most 200 words in plain sentences: what was built, how it works, decisions and open points.\n"
+                "Then, if the session defines any data format, interface or protocol, add a section called Exact formats. "
+                "It has no word limit. Describe each one so completely that someone could write matching code from your text "
+                "alone: every field name or key, literal text, separator, order, type, unit, code value with its meaning, "
+                "conversion, padding, limit and special case, exactly as the session states them. Give one complete example "
+                "with made-up values. If the session leaves a detail open, say so and do not invent it.\n"
+                "Everywhere, including in the formats and the example, leave out credentials, personal matters, customer names, "
+                "money matters of the team or its customers, accounts, file paths and anything confidential. This includes "
+                "private reasons behind a design choice: give the rule without the reason. Do not mention that something was "
+                "left out.")
 
 
 def draft_summary(source):
@@ -496,9 +525,11 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("add-session", help="register a session and its approved summary")
     s.add_argument("name"); s.add_argument("--summary-file", required=True)
-    g = s.add_mutually_exclusive_group(); g.add_argument("--claude-session"); g.add_argument("--tars-session", metavar="FILE")
+    g = s.add_mutually_exclusive_group(); g.add_argument("--claude-session"); g.add_argument("--codex-session")
+    g.add_argument("--tars-session", metavar="FILE")
     s = sub.add_parser("draft", help="draft a summary for you to check and edit")
-    g = s.add_mutually_exclusive_group(required=True); g.add_argument("--claude-session"); g.add_argument("--tars-session", metavar="FILE")
+    g = s.add_mutually_exclusive_group(required=True); g.add_argument("--claude-session"); g.add_argument("--codex-session")
+    g.add_argument("--tars-session", metavar="FILE")
     sub.add_parser("tars-sessions", help="list the sessions of a TARS checkout").add_argument("checkout")
     s = sub.add_parser("grant", help="create a grant and print its token once")
     s.add_argument("session"); s.add_argument("--to", required=True)
@@ -521,7 +552,8 @@ def main():
     a = p.parse_args()
     if a.cmd in ("add-session", "draft"):
         try:
-            source = f"tars:{tars_connector.session_file(a.tars_session)}" if a.tars_session else a.claude_session
+            source = (f"tars:{tars_connector.session_file(a.tars_session)}" if a.tars_session else
+                      f"codex:{a.codex_session}" if a.codex_session else a.claude_session)
             if a.cmd == "draft":
                 print(draft_summary(source))
             else:
